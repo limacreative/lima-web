@@ -3,6 +3,7 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t;
+const lite=matchMedia('(hover:none), (max-width:900px)').matches;
 let mx=innerWidth/2,my=innerHeight/2,sy=scrollY,lastSy=scrollY,vel=0;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
 
@@ -75,7 +76,7 @@ $('#yr').textContent=new Date().getFullYear();
 // galería: carrusel 3D 360
 const ringw=$('#ringw'),ring=$('#ring'),gis=$$('.gi',ring),N=gis.length;
 let ang=0,av=0,drag=false,sx0=0,a0=0,moved=0,hover=false,Rz=500;
-const rmeasure=()=>{const w=ring.offsetWidth;Rz=Math.round((w*(innerWidth<700?1.02:1.15)*N)/(2*Math.PI));gis.forEach((g,i)=>g.style.transform=`rotateY(${i*360/N}deg) translateZ(${Rz}px)`);ring.style.setProperty('--rz',Rz+'px')};
+const rmeasure=()=>{const w=ring.offsetWidth;Rz=Math.round((w*(innerWidth<700?.95:1.15)*N)/(2*Math.PI));gis.forEach((g,i)=>g.style.transform=`rotateY(${i*360/N}deg) translateZ(${Rz}px)`);ring.style.setProperty('--rz',Rz+'px')};
 addEventListener('load',rmeasure);addEventListener('resize',rmeasure);rmeasure();
 ringw.addEventListener('pointerdown',e=>{drag=true;moved=0;sx0=e.clientX;a0=ang;ringw.classList.add('drag');ringw.setPointerCapture(e.pointerId)});
 ringw.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-sx0;moved=Math.max(moved,Math.abs(d));const na=a0+d*.25;av=na-ang;ang=na});
@@ -92,7 +93,7 @@ $$('.est-reel video').forEach(v=>vio.observe(v));
 function rstep(){if(!drag){av*=.93;ang+=av+(reduce?0:(hover?-.04:-.16))}
   if(ringVis){ring.style.transform=`translateZ(${-Rz}px) rotateY(${ang}deg)`;
     gis.forEach((g,i)=>{let a=((i*360/N+ang)%360+540)%360-180;const c=Math.cos(a*Math.PI/180);g.dataset.z=c.toFixed(3);
-      const back=(1-c)/2;g.style.filter=back>.08?`blur(${(back*7).toFixed(1)}px) saturate(${(1-back*.5).toFixed(2)}) brightness(${(1-back*.45).toFixed(2)})`:'none';g.style.opacity=(1-back*.4).toFixed(2);g.classList.toggle('front',c>.97)})}
+      const back=(1-c)/2;if(lite){g.style.opacity=(1-back*.7).toFixed(2)}else{g.style.filter=back>.08?`blur(${(back*7).toFixed(1)}px) saturate(${(1-back*.5).toFixed(2)}) brightness(${(1-back*.45).toFixed(2)})`:'none';g.style.opacity=(1-back*.4).toFixed(2)}g.classList.toggle('front',c>.97)})}
   requestAnimationFrame(rstep)}
 requestAnimationFrame(rstep);
 
@@ -115,11 +116,11 @@ function trail(x,y){const now=performance.now();if(now-lastTrail<45)return;const
   document.body.appendChild(el);el.addEventListener('animationend',()=>el.parentNode&&el.parentNode.removeChild(el))}
 if(!reduce){
   addEventListener('mousemove',e=>{spot.classList.add('on');if(fine)trail(e.clientX,e.clientY)},{passive:true});
-  addEventListener('touchmove',e=>{const t=e.touches[0];mx=t.clientX;my=t.clientY;spot.classList.add('on');trail(t.clientX,t.clientY)},{passive:true});
+  
   document.addEventListener('mouseleave',()=>spot.classList.remove('on'));
 }
 const heroEl=$('#hero');
-function liquid(){if(!reduce){const sp=Math.hypot(mx-lx,my-ly);lx=mx;ly=my;ls=lerp(ls,Math.min(sp*.7,26),.06);
+function liquid(){if(lite){return}if(!reduce){const sp=Math.hypot(mx-lx,my-ly);lx=mx;ly=my;ls=lerp(ls,Math.min(sp*.7,26),.06);
   if(heroEl.getBoundingClientRect().bottom>0){liqD.setAttribute('scale',(4+ls).toFixed(1));lt+=.004+ls*.0002;liqT.setAttribute('baseFrequency',`${(0.006+Math.sin(lt)*.002).toFixed(4)} ${(0.012+Math.cos(lt*.8)*.004).toFixed(4)}`)}
   spx=lerp(spx,mx,.12);spy=lerp(spy,my,.12);spot.style.transform=`translate(${spx}px,${spy}px)`}
   requestAnimationFrame(liquid)}
@@ -141,7 +142,7 @@ function loop(){
     const hp=Math.min(sy/H,1.2);
     heroW.style.transform=`translate(${hx*50}px,${hy*30+sy*.35}px) rotate(${hx*5}deg) scale(${1+hp*.35})`;
     
-    pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>H)return;p.style.transform=`translateY(${-r.top*(+p.dataset.par)}px) scale(1.25)`});
+    if(!lite)pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>H)return;p.style.transform=`translateY(${-r.top*(+p.dataset.par)}px) scale(1.25)`});
     floats.forEach(f=>{const r=f.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const base=f.style.transform.replace(/ translateY\([^)]*\)/,'');f.style.transform=base+` translateY(${(r.top+r.height/2-H/2)*(+f.dataset.speed)}px)`});
     marqs.forEach(q=>{q.x-=(q.base*(1+Math.abs(vel)*.12))*(vel<-.5?-1:1);if(q.w){if(q.x<=-q.w)q.x+=q.w;if(q.x>0)q.x-=q.w}q.t.style.transform=`translateX(${q.x}px)`});
     if(giant){const r=giant.closest('section').getBoundingClientRect();const p=Math.min(Math.max((H-r.top)/(r.height*.7),0),1);giant.style.clipPath=`inset(0 ${100-p*100}% 0 0)`}

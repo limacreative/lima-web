@@ -305,4 +305,42 @@ body.intro .ch,body.intro .draw{animation-play-state:paused!important}
   .stage-nav{padding:0 10px}
   .case h2{font-size:clamp(44px,12vw,80px)}
 }
-@media(max-width:700px){.ring-wrap{perspective:700px;--w:118px}}
+@media(max-width:700px){.ring-wrap{perspective:900px;--w:150px;perspective-origin:50% -20%;height:calc(var(--w)*1.25 + 130px)}.ring{top:70px}}
+
+/* móvil ligero */
+@media (hover:none),(max-width:900px){
+  .grain{animation:none;opacity:.12}
+  .lights span{filter:none;animation-duration:40s}
+  .lights span:nth-child(3){display:none}
+  nav:before,.pack,.tag,.direct a,.gi figcaption,.est-reel figcaption,.stage-nav button,.medida{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  nav:before{background:rgba(15,15,14,.88)}
+  .pack{background:rgba(246,245,240,.07)}
+  .pack.feat{background:var(--lima)}
+  .direct a{background:rgba(15,15,14,.35)}
+  .spot{display:none}
+  .ring .gi>img,.ring .gi>video{-webkit-box-reflect:none;box-shadow:0 14px 28px -14px rgba(0,0,0,.7)}
+  .bgimg{will-change:auto}
+  .wave-hero svg{filter:none!important}
+  .phone{box-shadow:0 0 0 1.5px #2a2a28,0 30px 50px -20px rgba(0,0,0,.6)}
+}
+
+/* móvil: más compacto y sin desbordes */
+html,body{overflow-x:clip}
+@media(max-width:760px){
+  #estudio,#galeria,#servicios,#proceso,#contacto,.case{padding-top:72px;padding-bottom:72px}
+  .work-head{padding-top:72px}
+  .statement{font-size:clamp(28px,8vw,40px)}
+  .vals{margin-top:44px;gap:18px}
+  .val b{margin:6px 0 4px}
+  .packs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 18px;scrollbar-width:none}
+  .packs::-webkit-scrollbar{display:none}
+  .pack{flex:0 0 84%;scroll-snap-align:center;padding:26px 22px 22px}
+  .pack .for{min-height:0}
+  .steps{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .step .num{font-size:44px}
+  .step b{font-size:21px}
+  .step p{font-size:14px}
+  .direct a{font-size:15px;padding:16px 18px;overflow-wrap:anywhere}
+  .marq .grp{font-size:28px}
+}
+@media (hover:none),(max-width:900px){.bgimg{transform:none!important}}
