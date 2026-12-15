@@ -72,23 +72,29 @@ form.addEventListener('submit',e=>{e.preventDefault();const d=new URLSearchParam
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d}).then(r=>{if(!r.ok)throw 0;form.classList.add('sent')}).catch(()=>{const b=form.querySelector('button[type=submit]');b.textContent='No se pudo enviar. Escríbenos por WhatsApp o Instagram'})});
 $('#yr').textContent=new Date().getFullYear();
 
-// galería: cinta infinita arrastrable
-const strip=$('#strip'),trk=$('.strip-track',strip);
-trk.innerHTML+=trk.innerHTML;
-let gx=0,gw=0,drag=false,sx0=0,gx0=0,moved=0,hover=false,gv=0;
-const gmeasure=()=>gw=trk.scrollWidth/2;addEventListener('load',gmeasure);addEventListener('resize',gmeasure);gmeasure();
-strip.addEventListener('pointerdown',e=>{drag=true;moved=0;sx0=e.clientX;gx0=gx;strip.classList.add('drag');strip.setPointerCapture(e.pointerId)});
-strip.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-sx0;moved=Math.max(moved,Math.abs(d));const nx=gx0+d;gv=nx-gx;gx=nx});
-const end=()=>{drag=false;strip.classList.remove('drag')};
-strip.addEventListener('pointerup',e=>{end();if(moved<6){const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('.gi');const im=f&&$('img',f);if(im){$('#lb img').src=im.src;$('#lb img').alt=im.alt;$('#lb').classList.add('on')}}});
-strip.addEventListener('pointercancel',end);
-strip.addEventListener('mouseenter',()=>hover=true);strip.addEventListener('mouseleave',()=>hover=false);
-$('#lb').addEventListener('click',()=>$('#lb').classList.remove('on'));
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+// galería: carrusel 3D 360
+const ringw=$('#ringw'),ring=$('#ring'),gis=$$('.gi',ring),N=gis.length;
+let ang=0,av=0,drag=false,sx0=0,a0=0,moved=0,hover=false,Rz=500;
+const rmeasure=()=>{const w=ring.offsetWidth;Rz=Math.round((w*(innerWidth<700?1.02:1.15)*N)/(2*Math.PI));gis.forEach((g,i)=>g.style.transform=`rotateY(${i*360/N}deg) translateZ(${Rz}px)`);ring.style.setProperty('--rz',Rz+'px')};
+addEventListener('load',rmeasure);addEventListener('resize',rmeasure);rmeasure();
+ringw.addEventListener('pointerdown',e=>{drag=true;moved=0;sx0=e.clientX;a0=ang;ringw.classList.add('drag');ringw.setPointerCapture(e.pointerId)});
+ringw.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-sx0;moved=Math.max(moved,Math.abs(d));const na=a0+d*.25;av=na-ang;ang=na});
+const rend=()=>{drag=false;ringw.classList.remove('drag')};
+ringw.addEventListener('pointerup',e=>{rend();if(moved<6){let best=null,bz=-1e9;gis.forEach(g=>{const r=g.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&+g.dataset.z>bz){bz=+g.dataset.z;best=g}});
+  if(best){const lb=$('#lb'),im=$('img',best),vd=$('video',best),lv=$('video',lb);if(im){$('img',lb).src=im.src;lb.classList.remove('isv');lv.pause()}else{lv.src=vd.src;lb.classList.add('isv');lv.play().catch(()=>{})}lb.classList.add('on')}}});
+ringw.addEventListener('pointercancel',rend);
+ringw.addEventListener('mouseenter',()=>hover=true);ringw.addEventListener('mouseleave',()=>hover=false);
+$('#lb').addEventListener('click',()=>{$('#lb').classList.remove('on');$('#lb video').pause()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').classList.remove('on');$('#lb video').pause()}});
+let ringVis=false;new IntersectionObserver(([e])=>{ringVis=e.isIntersecting;$$('video',ring).forEach(v=>{if(ringVis){v.preload='auto';v.play().catch(()=>{})}else v.pause()})}).observe(ringw);
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.1});
-$$('.gi video,.lab-it video').forEach(v=>vio.observe(v));
-function gstep(){if(!drag){gv*=.94;gx+=gv+(reduce?0:(hover?-.15:-.7)*(1+Math.abs(vel)*.05))}if(gw){while(gx<=-gw)gx+=gw;while(gx>0)gx-=gw}trk.style.transform=`translateX(${gx}px)`;requestAnimationFrame(gstep)}
-requestAnimationFrame(gstep);
+$$('.est-reel video').forEach(v=>vio.observe(v));
+function rstep(){if(!drag){av*=.93;ang+=av+(reduce?0:(hover?-.04:-.16))}
+  if(ringVis){ring.style.transform=`translateZ(${-Rz}px) rotateY(${ang}deg)`;
+    gis.forEach((g,i)=>{let a=((i*360/N+ang)%360+540)%360-180;const c=Math.cos(a*Math.PI/180);g.dataset.z=c.toFixed(3);
+      const back=(1-c)/2;g.style.filter=back>.08?`blur(${(back*7).toFixed(1)}px) saturate(${(1-back*.5).toFixed(2)}) brightness(${(1-back*.45).toFixed(2)})`:'none';g.style.opacity=(1-back*.4).toFixed(2);g.classList.toggle('front',c>.97)})}
+  requestAnimationFrame(rstep)}
+requestAnimationFrame(rstep);
 
 // intro 0-100
 const intro=$('#intro'),heroRv=$$('#hero .rv');
