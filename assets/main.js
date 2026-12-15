@@ -90,6 +90,35 @@ $$('.gi video,.lab-it video').forEach(v=>vio.observe(v));
 function gstep(){if(!drag){gv*=.94;gx+=gv+(reduce?0:(hover?-.15:-.7)*(1+Math.abs(vel)*.05))}if(gw){while(gx<=-gw)gx+=gw;while(gx>0)gx-=gw}trk.style.transform=`translateX(${gx}px)`;requestAnimationFrame(gstep)}
 requestAnimationFrame(gstep);
 
+// intro 0-100
+const intro=$('#intro'),heroRv=$$('#hero .rv');
+heroRv.forEach(el=>io.unobserve(el));
+function endIntro(){if(!document.body.classList.contains('intro'))return;intro.classList.add('out');document.body.classList.remove('intro');heroRv.forEach(el=>el.classList.add('in'));setTimeout(()=>{intro.style.display='none'},1100)}
+if(reduce){intro.style.display='none';document.body.classList.remove('intro');heroRv.forEach(el=>el.classList.add('in'))}else{
+  const D=3500,t0=performance.now(),num=$('.num b',intro),fill=$('.fill',intro);
+  const it=now=>{const p=Math.min((now-t0)/D,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;num.textContent=Math.round(e*100);fill.style.clipPath=`inset(0 ${100-e*100}% 0 0)`;if(!document.body.classList.contains('intro'))return;if(p<1)requestAnimationFrame(it);else setTimeout(endIntro,250)};
+  requestAnimationFrame(it);
+  $('.skip',intro).addEventListener('click',endIntro);
+}
+
+// onda líquida, foco de luz y estela
+const liqD=$('#liqD'),liqT=$('#liqT'),spot=$('.spot');let lx=mx,ly=my,ls=0,spx=mx,spy=my,lastTrail=0,ptx=mx,pty=my,lt=0;
+function trail(x,y){const now=performance.now();if(now-lastTrail<45)return;const dx=x-ptx,dy=y-pty;if(Math.hypot(dx,dy)<14)return;lastTrail=now;ptx=x;pty=y;
+  const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 1000 316');el.setAttribute('class','trail');el.innerHTML='<use href="#iso"/>';
+  el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');el.style.setProperty('--r',(Math.atan2(dy,dx)*57.3|0)+'deg');el.style.setProperty('--dx',(Math.random()*40-20)+'px');el.style.setProperty('--dy',(Math.random()*30+10)+'px');
+  document.body.appendChild(el);el.addEventListener('animationend',()=>el.parentNode&&el.parentNode.removeChild(el))}
+if(!reduce){
+  addEventListener('mousemove',e=>{spot.classList.add('on');if(fine)trail(e.clientX,e.clientY)},{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];mx=t.clientX;my=t.clientY;spot.classList.add('on');trail(t.clientX,t.clientY)},{passive:true});
+  document.addEventListener('mouseleave',()=>spot.classList.remove('on'));
+}
+const heroEl=$('#hero');
+function liquid(){if(!reduce){const sp=Math.hypot(mx-lx,my-ly);lx=mx;ly=my;ls=lerp(ls,Math.min(sp*.7,26),.06);
+  if(heroEl.getBoundingClientRect().bottom>0){liqD.setAttribute('scale',(4+ls).toFixed(1));lt+=.004+ls*.0002;liqT.setAttribute('baseFrequency',`${(0.006+Math.sin(lt)*.002).toFixed(4)} ${(0.012+Math.cos(lt*.8)*.004).toFixed(4)}`)}
+  spx=lerp(spx,mx,.12);spy=lerp(spy,my,.12);spot.style.transform=`translate(${spx}px,${spy}px)`}
+  requestAnimationFrame(liquid)}
+requestAnimationFrame(liquid);
+
 // main loop
 const heroW=$('.wave-hero .tilt'),hero=$('#hero'),pars=$$('[data-par]'),floats=$$('[data-speed]').filter(e=>!e.classList.contains('marq')),giant=$('.scrolldraw'),pline=$('#pline');
 let plen=0;if(pline){plen=pline.getTotalLength();pline.style.strokeDasharray=plen;pline.style.strokeDashoffset=plen}
@@ -105,7 +134,7 @@ function loop(){
     hx=lerp(hx,(mx/innerWidth-.5),.06);hy=lerp(hy,(my/innerHeight-.5),.06);
     const hp=Math.min(sy/H,1.2);
     heroW.style.transform=`translate(${hx*50}px,${hy*30+sy*.35}px) rotate(${hx*5}deg) scale(${1+hp*.35})`;
-    heroW.style.opacity=1-hp*.9;
+    
     pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>H)return;p.style.transform=`translateY(${-r.top*(+p.dataset.par)}px) scale(1.25)`});
     floats.forEach(f=>{const r=f.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const base=f.style.transform.replace(/ translateY\([^)]*\)/,'');f.style.transform=base+` translateY(${(r.top+r.height/2-H/2)*(+f.dataset.speed)}px)`});
     marqs.forEach(q=>{q.x-=(q.base*(1+Math.abs(vel)*.12))*(vel<-.5?-1:1);if(q.w){if(q.x<=-q.w)q.x+=q.w;if(q.x>0)q.x-=q.w}q.t.style.transform=`translateX(${q.x}px)`});
