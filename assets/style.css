@@ -482,3 +482,4 @@ html,body{overflow-x:clip}
 #intro .ibot,#intro .skip{transition:opacity .35s}
 #intro.out .ibot,#intro.out .skip{opacity:0}
 #hero .wave-hero{display:none}
+#logo3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;transition:opacity .3s}
