@@ -100,9 +100,9 @@ requestAnimationFrame(rstep);
 // intro 0-100
 const intro=$('#intro'),heroRv=$$('#hero .rv');
 heroRv.forEach(el=>io.unobserve(el));
-function endIntro(){if(!document.body.classList.contains('intro'))return;intro.classList.add('out');document.body.classList.remove('intro');heroRv.forEach(el=>el.classList.add('in'));setTimeout(()=>{intro.style.display='none'},1100)}
+function endIntro(){if(!document.body.classList.contains('intro'))return;intro.classList.add('out');document.body.classList.remove('intro');heroRv.forEach(el=>el.classList.add('in'));setTimeout(()=>{intro.style.display='none'},1300)}
 if(reduce){intro.style.display='none';document.body.classList.remove('intro');heroRv.forEach(el=>el.classList.add('in'))}else{
-  const D=3500,t0=performance.now(),num=$('.num b',intro),fill=$('.fill',intro);
+  const D=3000,t0=performance.now(),num=$('.num b',intro),fill=$('.fill',intro);
   const it=now=>{const p=Math.min((now-t0)/D,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;num.textContent=Math.round(e*100);fill.style.clipPath=`inset(0 ${100-e*100}% 0 0)`;if(!document.body.classList.contains('intro'))return;if(p<1)requestAnimationFrame(it);else setTimeout(endIntro,250)};
   requestAnimationFrame(it);
   $('.skip',intro).addEventListener('click',endIntro);
@@ -120,7 +120,7 @@ if(!reduce){
   document.addEventListener('mouseleave',()=>spot.classList.remove('on'));
 }
 const heroEl=$('#hero');
-function liquid(){if(lite){return}if(!reduce){const sp=Math.hypot(mx-lx,my-ly);lx=mx;ly=my;ls=lerp(ls,Math.min(sp*.7,26),.06);
+function liquid(){if(lite||true){spot.style.display="none";return}if(!reduce){const sp=Math.hypot(mx-lx,my-ly);lx=mx;ly=my;ls=lerp(ls,Math.min(sp*.7,26),.06);
   if(heroEl.getBoundingClientRect().bottom>0){liqD.setAttribute('scale',(4+ls).toFixed(1));lt+=.004+ls*.0002;liqT.setAttribute('baseFrequency',`${(0.006+Math.sin(lt)*.002).toFixed(4)} ${(0.012+Math.cos(lt*.8)*.004).toFixed(4)}`)}
   spx=lerp(spx,mx,.12);spy=lerp(spy,my,.12);spot.style.transform=`translate(${spx}px,${spy}px)`}
   requestAnimationFrame(liquid)}

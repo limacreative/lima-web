@@ -35,13 +35,13 @@ sizeCv();
 const L=[-.35,-.55,-.76],Ll=Math.hypot(...L);L.forEach((v,i)=>L[i]=v/Ll);
 const T=[188,200,206],D=[15,15,14],LI=[207,239,79];
 const quads=new Array(N);
-function ribbon(time,sy,m,tq){
+function ribbon(time,sy,m,tq,g){
   const f=Math.min(W,CH)*1.3,ph=sy/CH*.85+time*.00012,yo=Math.sin(sy/CH*.9)*CH*.16,big=Math.max(W,CH);
   for(let i=0;i<N;i++){
     const u=i/(N-1);
     // cinta: onda que cruza la pantalla girando sobre sí misma
-    const ax=(u-.5)*W*2.3,ay=Math.sin(u*Math.PI*2.3+ph)*CH*.2+yo,az=Math.cos(u*Math.PI*1.6+ph*.7)*W*.22+W*.12;
-    const th=u*Math.PI*4.2+ph*1.4,dy=Math.cos(th),dz=Math.sin(th),hl=CH*.13*(.75+.25*Math.sin(u*9+ph));
+    const ax=(u-.5)*W*2.3*lerp(.25,1,g),ay=(Math.sin(u*Math.PI*2.3+ph)*CH*.2+yo)*lerp(.2,1,g)-CH*.1*(1-ss(0,CH,sy)),az=Math.cos(u*Math.PI*1.6+ph*.7)*W*.22+W*.12;
+    const th=u*Math.PI*4.2+ph*1.4,dy=Math.cos(th),dz=Math.sin(th),hl=CH*.13*(.75+.25*Math.sin(u*9+ph))*lerp(.05,1,g);
     const tx=W*2.3/N*.36;
     // túnel: hélice que se aleja, láminas radiales
     const a=u*Math.PI*2*5.2+tq*2.2,R=Math.min(W,CH)*.36,tz=u*big*3.2-tq*big*.9,ca=Math.cos(a),sa=Math.sin(a),tl=Math.min(W,CH)*.22,tw=big*3.2/N*.55;
@@ -69,7 +69,7 @@ function ribbon(time,sy,m,tq){
 }
 
 // 5. bucle principal
-let last=0;
+let last=0,born=null;
 function frame(t){
   requestAnimationFrame(frame);
   if(lite&&t-last<33)return;last=t;
@@ -98,10 +98,11 @@ function frame(t){
   let q=0;
   if(tunel){const r=tunel.getBoundingClientRect(),e=cl((H-r.top)/H);q=cl(-r.top/(r.height-H));tq=e*.6+q;m=ss(.15,.95,e);
     const tx=ss(.2,.5,q);tnTxt.style.opacity=tx.toFixed(3);tnTxt.style.transform=`scale(${lerp(.88,1,tx)})`;tnTxt.style.pointerEvents=tx>.5?'auto':'none'}
-  const fade=ss(H*.25,H*.95,sy),endFade=1-ss(.85,1,q);
-  const op=reduce?0:fade*lerp(.55,.8,m)*endFade;
+  if(born===null&&!document.body.classList.contains('intro'))born=t;
+  const g=born===null?0:ss(0,1500,t-born),endFade=1-ss(.85,1,q);
+  const op=reduce?0:g*lerp(lerp(.85,.55,ss(0,H,sy)),.8,m)*endFade;
   cv.style.opacity=op.toFixed(3);
-  if(op>.01)ribbon(reduce?0:t,sy,m,tq);
+  if(op>.01)ribbon(reduce?0:t,sy,m,tq,g);
 }
 requestAnimationFrame(frame);
 })();
