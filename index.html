@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,6 +40,7 @@
   <div class="iwave"><svg class="base" viewBox="0 0 1000 316"><use href="#iso"/></svg><svg class="fill" viewBox="0 0 1000 316"><use href="#iso"/></svg></div>
   <div class="ibot"><span class="lab">Lima Creative Studio</span><span class="num"><b>0</b><i class="s">%</i></span></div>
 </div>
+<canvas id="ribbon" aria-hidden="true"></canvas>
 <div class="spot" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4"/><feDisplacementMap id="liqD" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="cur"></div><div class="cur2"></div>
@@ -49,6 +50,7 @@
   <ul>
     <li><a href="#trabajos">Trabajos</a></li>
     <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Piezas</a></li>
     <li><a href="#proceso">Cómo trabajamos</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
@@ -57,18 +59,18 @@
 </nav>
 
 <section id="hero">
-  <div class="bgimg" data-par="0.25"></div>
-  <div class="lights"><span></span><span></span><span></span></div>
+  <div class="bgimg" data-depth="0.35" data-dm="0.5"></div>
+  <div class="lights" data-depth="0.2" data-dm="1"><span></span><span></span><span></span></div>
   <div class="grain"></div>
   <div class="hero-top lab"><span>Creative Studio</span><span>Jaén · Andalucía · Online</span></div>
   <div class="wave-hero"><div class="tilt"><div class="beat"><svg class="draw" viewBox="0 0 1000 316" fill="#F6F5F0" style="filter:url(#liq)"><use href="#iso"/></svg></div></div></div>
   <div class="scrolli">Desliza</div>
   <div class="inner">
-    <h1 class="h hero-title split"><span class="ln">Tu marca, en su</span><span class="ln">mejor <i class="s">onda.</i></span></h1>
-    <div class="hero-bottom">
+    <h1 class="h hero-title split" data-depth="-0.22" data-dm="-0.35" data-fade="1"><span class="ln">Tu marca, en su</span><span class="ln">mejor <i class="s">onda.</i></span></h1>
+    <div class="hero-bottom" data-depth="-0.4" data-fade="1.4">
       <p class="rv" style="--dl:.9s">Somos Lima, un estudio de diseño de redes sociales, identidad visual y contenido en Jaén para marcas que quieren notarse.</p>
       <div class="hero-cta rv" style="--dl:1.05s">
-        <a href="#trabajos" class="btn ghost mag">Ver trabajos</a>
+        <a href="#contacto" class="btn glass mag" data-pack="Auditoría gratis" data-goatcounter-click="auditoria-portada">Auditoría gratis de tu Instagram</a>
         <a href="#contacto" class="btn mag">Hablemos <svg viewBox="0 0 24 24"><use href="#i-arr"/></svg></a>
       </div>
     </div>
@@ -79,19 +81,16 @@
   <template><div class="grp"><span>Identidad visual</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span>Posts</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span class="s">Carruseles</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span>Reels</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span>Stories animadas</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span class="s">Flyers</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span>Cartas y carteles</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span>Estrategia</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg></div></template>
 </div>
 
-<section id="estudio">
-  <div class="bgimg" data-par="0.15"></div>
-  <div class="lights paper-lights"><span></span><span></span><span></span></div>
-  <div class="inner">
-    <p class="lab rv" style="margin-bottom:34px">El estudio</p>
-    <div class="est-grid"><p class="statement" id="statement">Diseñamos piezas que <i class="s">se notan.</i> Posts, reels, stories y flyers con una <span class="hl">línea visual propia</span> en todo tu perfil, para que tu marca se reconozca de un vistazo y la gente quiera venir.</p>
-    <figure class="est-reel rv"><video muted loop playsinline preload="none" poster="assets/vid/lab-texturas.jpg" src="assets/vid/lab-texturas.mp4" aria-label="Reel de marca: la onda Lima saltando entre texturas"></video><figcaption>Nuestra onda, en mil texturas · reel de marca</figcaption></figure></div>
-    <div class="vals">
-      <div class="val rv"><span class="n">01</span><b>Una sola línea visual</b><p>Cada pieza parece de tu marca. Tu perfil deja de ser una mezcla de plantillas.</p></div>
-      <div class="val rv" style="--dl:.12s"><span class="n">02</span><b>Diseño con oficio</b><p>Hecho a mano y con criterio. La diferencia con lo genérico se nota a la primera.</p></div>
-      <div class="val rv" style="--dl:.24s"><span class="n">03</span><b>Pensado para negocios reales</b><p>Bares, cafeterías, restaurantes y comercios de Jaén y Andalucía: eventos, cartas y promociones que llenan mesas, no solo likes.</p></div>
-    </div>
+
+<section id="galeria">
+  <div class="bgimg"></div>
+  <div class="lights dark-lights"><span></span><span></span><span></span></div>
+  <div class="grain"></div>
+  <div class="inner gal-head">
+    <h2 class="h rv">Pieza a <i class="s">pieza.</i></h2>
+    <p class="rv" style="--dl:.15s">Flyers, reels, stories, cartas y carruseles para bares, cafeterías y marcas de Jaén y Andalucía. Gira solo; arrástralo o toca una pieza para verla en grande.</p>
   </div>
+  <div class="ring-wrap" id="ringw"><div class="ring" id="ring"><figure class="gi"><span class="gbg" style="background-image:url(assets/img/esp-nochebuena.webp)"></span><img src="assets/img/esp-nochebuena.webp" alt="La Espartería · Flyer Nochebuena" loading="lazy" draggable="false"><figcaption>La Espartería · Flyer Nochebuena</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/lima-presentacion.webp)"></span><img src="assets/img/lima-presentacion.webp" alt="Lima · Post de presentación" loading="lazy" draggable="false"><figcaption>Lima · Post de presentación</figcaption></figure><figure class="gi v"><span class="gbg" style="background-image:url(assets/vid/esp-reel-nochebuena.jpg)"></span><video muted loop playsinline preload="none" poster="assets/vid/esp-reel-nochebuena.jpg" src="assets/vid/esp-reel-nochebuena.mp4" aria-label="La Espartería · Reel cuenta atrás"></video><figcaption>La Espartería · Reel cuenta atrás</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/pv-carta.webp)"></span><img src="assets/img/pv-carta.webp" alt="Plaza Vieja · Carta de meriendas" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Carta de meriendas</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/esp-slide-02.webp)"></span><img src="assets/img/esp-slide-02.webp" alt="La Espartería · Carrusel de caso" loading="lazy" draggable="false"><figcaption>La Espartería · Carrusel de caso</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/lima-servicios-1.webp)"></span><img src="assets/img/lima-servicios-1.webp" alt="Lima · Carrusel de servicios" loading="lazy" draggable="false"><figcaption>Lima · Carrusel de servicios</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/esp-findeano.webp)"></span><img src="assets/img/esp-findeano.webp" alt="La Espartería · Flyer Fin de año" loading="lazy" draggable="false"><figcaption>La Espartería · Flyer Fin de año</figcaption></figure><figure class="gi v"><span class="gbg" style="background-image:url(assets/vid/pv-reel-adviento.jpg)"></span><video muted loop playsinline preload="none" poster="assets/vid/pv-reel-adviento.jpg" src="assets/vid/pv-reel-adviento.mp4" aria-label="Plaza Vieja · Reel adviento"></video><figcaption>Plaza Vieja · Reel adviento</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/pv-logo.webp)"></span><img src="assets/img/pv-logo.webp" alt="Plaza Vieja · Logotipo" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Logotipo</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/esp-sorteo.webp)"></span><img src="assets/img/esp-sorteo.webp" alt="La Espartería · Post sorteo" loading="lazy" draggable="false"><figcaption>La Espartería · Post sorteo</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/lima-servicios-2.webp)"></span><img src="assets/img/lima-servicios-2.webp" alt="Lima · Onda suave" loading="lazy" draggable="false"><figcaption>Lima · Onda suave</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/pv-slide-02.webp)"></span><img src="assets/img/pv-slide-02.webp" alt="Plaza Vieja · Carrusel de caso" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Carrusel de caso</figcaption></figure><figure class="gi v"><span class="gbg" style="background-image:url(assets/vid/esp-story-fechas.jpg)"></span><video muted loop playsinline preload="none" poster="assets/vid/esp-story-fechas.jpg" src="assets/vid/esp-story-fechas.mp4" aria-label="La Espartería · Story animada"></video><figcaption>La Espartería · Story animada</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/esp-slide-05.webp)"></span><img src="assets/img/esp-slide-05.webp" alt="La Espartería · Carrusel de caso" loading="lazy" draggable="false"><figcaption>La Espartería · Carrusel de caso</figcaption></figure><figure class="gi"><span class="gbg" style="background-image:url(assets/img/lima-servicios-3.webp)"></span><img src="assets/img/lima-servicios-3.webp" alt="Lima · Onda media" loading="lazy" draggable="false"><figcaption>Lima · Onda media</figcaption></figure></div></div>
 </section>
 
 <section class="work-head" id="trabajos">
@@ -101,6 +100,7 @@
   </div>
 </section>
 
+<div class="stack">
 <section class="case" id="esparteria">
   <div class="bgimg" data-par="0.2"></div>
   <div class="lights dark-lights"><span></span><span></span><span></span></div>
@@ -129,7 +129,6 @@
     </div>
   </div>
 </section>
-
 <section class="case" id="plazavieja">
   <div class="bgimg" data-par="0.2"></div>
   <div class="lights paper-lights"><span></span><span></span><span></span></div>
@@ -152,17 +151,25 @@
     </div>
   </div>
 </section>
+</div>
 
-<section id="galeria">
-  <div class="bgimg"></div>
-  <div class="lights dark-lights"><span></span><span></span><span></span></div>
-  <div class="grain"></div>
-  <div class="inner gal-head">
-    <h2 class="h rv">Pieza a <i class="s">pieza.</i></h2>
-    <p class="rv" style="--dl:.15s">Flyers, reels, stories, cartas y carruseles para bares, cafeterías y marcas de Jaén y Andalucía. Gira solo; arrástralo o toca una pieza para verla en grande.</p>
+<section id="estudio">
+  <div class="bgimg" data-par="0.15"></div>
+  <div class="lights paper-lights"><span></span><span></span><span></span></div>
+  <div class="inner">
+    <p class="lab rv" style="margin-bottom:34px">El estudio</p>
+    <div class="est-grid"><p class="statement" id="statement">Diseñamos piezas que <i class="s">se notan.</i> Posts, reels, stories y flyers con una <span class="hl">línea visual propia</span> en todo tu perfil, para que tu marca se reconozca de un vistazo y la gente quiera venir.</p>
+    <figure class="est-reel rv"><video muted loop playsinline preload="none" poster="assets/vid/lab-texturas.jpg" src="assets/vid/lab-texturas.mp4" aria-label="Reel de marca: la onda Lima saltando entre texturas"></video><figcaption>Nuestra onda, en mil texturas · reel de marca</figcaption></figure></div>
+    <div class="vals">
+      <div class="val rv"><span class="n">01</span><b>Una sola línea visual</b><p>Cada pieza parece de tu marca. Tu perfil deja de ser una mezcla de plantillas.</p></div>
+      <div class="val rv" style="--dl:.12s"><span class="n">02</span><b>Diseño con oficio</b><p>Hecho a mano y con criterio. La diferencia con lo genérico se nota a la primera.</p></div>
+      <div class="val rv" style="--dl:.24s"><span class="n">03</span><b>Pensado para negocios reales</b><p>Bares, cafeterías, restaurantes y comercios de Jaén y Andalucía: eventos, cartas y promociones que llenan mesas, no solo likes.</p></div>
+    </div>
   </div>
-  <div class="ring-wrap" id="ringw"><div class="ring" id="ring"><figure class="gi"><img src="assets/img/esp-nochebuena.webp" alt="La Espartería · Flyer Nochebuena" loading="lazy" draggable="false"><figcaption>La Espartería · Flyer Nochebuena</figcaption></figure><figure class="gi"><img src="assets/img/lima-presentacion.webp" alt="Lima · Post de presentación" loading="lazy" draggable="false"><figcaption>Lima · Post de presentación</figcaption></figure><figure class="gi v"><video muted loop playsinline preload="none" poster="assets/vid/esp-reel-nochebuena.jpg" src="assets/vid/esp-reel-nochebuena.mp4" aria-label="La Espartería · Reel cuenta atrás"></video><figcaption>La Espartería · Reel cuenta atrás</figcaption></figure><figure class="gi"><img src="assets/img/pv-carta.webp" alt="Plaza Vieja · Carta de meriendas" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Carta de meriendas</figcaption></figure><figure class="gi"><img src="assets/img/esp-slide-02.webp" alt="La Espartería · Carrusel de caso" loading="lazy" draggable="false"><figcaption>La Espartería · Carrusel de caso</figcaption></figure><figure class="gi"><img src="assets/img/lima-servicios-1.webp" alt="Lima · Carrusel de servicios" loading="lazy" draggable="false"><figcaption>Lima · Carrusel de servicios</figcaption></figure><figure class="gi"><img src="assets/img/esp-findeano.webp" alt="La Espartería · Flyer Fin de año" loading="lazy" draggable="false"><figcaption>La Espartería · Flyer Fin de año</figcaption></figure><figure class="gi v"><video muted loop playsinline preload="none" poster="assets/vid/pv-reel-adviento.jpg" src="assets/vid/pv-reel-adviento.mp4" aria-label="Plaza Vieja · Reel adviento"></video><figcaption>Plaza Vieja · Reel adviento</figcaption></figure><figure class="gi"><img src="assets/img/pv-logo.webp" alt="Plaza Vieja · Logotipo" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Logotipo</figcaption></figure><figure class="gi"><img src="assets/img/esp-sorteo.webp" alt="La Espartería · Post sorteo" loading="lazy" draggable="false"><figcaption>La Espartería · Post sorteo</figcaption></figure><figure class="gi"><img src="assets/img/lima-servicios-2.webp" alt="Lima · Onda suave" loading="lazy" draggable="false"><figcaption>Lima · Onda suave</figcaption></figure><figure class="gi"><img src="assets/img/pv-slide-02.webp" alt="Plaza Vieja · Carrusel de caso" loading="lazy" draggable="false"><figcaption>Plaza Vieja · Carrusel de caso</figcaption></figure><figure class="gi v"><video muted loop playsinline preload="none" poster="assets/vid/esp-story-fechas.jpg" src="assets/vid/esp-story-fechas.mp4" aria-label="La Espartería · Story animada"></video><figcaption>La Espartería · Story animada</figcaption></figure><figure class="gi"><img src="assets/img/esp-slide-05.webp" alt="La Espartería · Carrusel de caso" loading="lazy" draggable="false"><figcaption>La Espartería · Carrusel de caso</figcaption></figure><figure class="gi"><img src="assets/img/lima-servicios-3.webp" alt="Lima · Onda media" loading="lazy" draggable="false"><figcaption>Lima · Onda media</figcaption></figure></div></div>
 </section>
+
+
+
 
 
 <section id="servicios">
@@ -176,32 +183,36 @@
       <p class="rv" style="--dl:.15s">Tres packs mensuales para que tus redes tengan siempre contenido con nivel. Cuéntanos tu negocio y te preparamos una propuesta sin compromiso.</p>
     </div>
     <div class="packs" aria-label="Packs (desliza para ver los tres)">
-      <article class="pack rv tiltc">
+      <div class="fl" style="--fd:-1.7s;--ry:12deg;--rz:-2.5deg"><article class="pack rv tiltc">
         <div class="pw"><div class="beat" style="--d:3.6s"><svg viewBox="0 0 992 260"><use href="#suave"/></svg></div></div>
         <h3>Onda <i class="s">suave</i></h3>
         <p class="for">Para empezar con buen pie y que tu perfil tenga una imagen cuidada.</p>
         <ul><li>2 posts o flyers al mes</li><li>4 stories animadas</li><li>1 plantilla de stories en Canva</li><li>Calendario de contenido y copys</li><li>Línea visual propia en todo tu perfil</li></ul>
         <a href="#contacto" class="btn ghost" data-pack="Onda suave">Pide tu propuesta</a>
-      </article>
-      <article class="pack feat rv tiltc" style="--dl:.12s">
+      </article></div>
+      <div class="fl" style="--fd:-3.4s;--ry:0deg;--rz:1.5deg"><article class="pack feat rv tiltc" style="--dl:.12s">
         <span class="badge">La más pedida</span>
         <div class="pw"><div class="beat" style="--d:2.4s"><svg viewBox="0 0 992 260"><use href="#media"/></svg></div></div>
         <h3>Onda <i class="s">media</i></h3>
         <p class="for">Para que nos ocupemos de tus redes y tú de tu negocio.</p>
         <ul><li>4 posts o flyers al mes</li><li>1 carrusel y 1 reel animado</li><li>8 stories, 4 animadas</li><li>Estrategia y publicación</li><li>Línea visual propia en todo tu perfil</li></ul>
         <a href="#contacto" class="btn" data-pack="Onda media">Pide tu propuesta</a>
-      </article>
-      <article class="pack rv tiltc" style="--dl:.24s">
+      </article></div>
+      <div class="fl" style="--fd:-5.1s;--ry:-12deg;--rz:2.5deg"><article class="pack rv tiltc" style="--dl:.24s">
         <div class="pw"><div class="beat" style="--d:1.6s"><svg viewBox="0 0 1000 316"><use href="#iso"/></svg></div></div>
         <h3>Onda <i class="s">completa</i></h3>
         <p class="for">Para que tu marca se note en todo lo que publica.</p>
         <ul><li>4 posts o flyers al mes</li><li>1 carrusel y 2 reels</li><li>12 stories, 6 animadas</li><li>Estrategia y publicación</li><li>Reunión mensual de planificación</li></ul>
         <a href="#contacto" class="btn ghost" data-pack="Onda completa">Pide tu propuesta</a>
-      </article>
+      </article></div>
     </div>
-    <div class="medida rv">
-      <div><b>¿Algo puntual? <i class="s">A medida.</i></b><p>Un flyer, un cartel, una carta para imprimir, un reel o el pack completo de tu evento (flyer, entrada y reel).</p></div>
-      <a href="#contacto" class="btn ghost mag" data-pack="A medida">Cuéntanos <svg viewBox="0 0 24 24"><use href="#i-arr"/></svg></a>
+    <div class="evento">
+      <div class="ev-txt rv"><p class="lab">Pack evento</p><h3 class="h">Tu próximo evento, <i class="s">listo.</i></h3><p>Flyer, entrada y reel con la misma onda para que tu evento se vea en todas partes. Todo por <b>60&nbsp;€</b>.</p><a href="#contacto" class="btn mag" data-pack="Pack evento" data-goatcounter-click="pack-evento">Lo quiero <svg viewBox="0 0 24 24"><use href="#i-arr"/></svg></a><small>¿Algo distinto? También hacemos piezas sueltas <a href="#contacto" data-pack="A medida">a medida</a>.</small></div>
+      <div class="ev-cards" aria-hidden="true">
+        <div class="fl" style="--fd:-.4s;--ry:16deg;--rz:-7deg"><div class="evc c1"><img src="assets/img/esp-findeano.webp" alt="" loading="lazy"><span>Flyer</span></div></div>
+        <div class="fl" style="--fd:-2.1s;--ry:-6deg;--rz:4deg"><div class="evc c2 ticket"><div class="tk-a"><small>Entrada</small><b>Tu <i class="s">evento</i></b><small>31 · 12 · 22:00</small></div><div class="tk-b"><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><small>Nº 0127</small></div><span>Entrada</span></div></div>
+        <div class="fl" style="--fd:-3.3s;--ry:-18deg;--rz:6deg"><div class="evc c3"><video muted loop playsinline preload="none" poster="assets/vid/esp-reel-findeano.jpg" src="assets/vid/esp-reel-findeano.mp4"></video><span>Reel</span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -210,17 +221,35 @@
   <template><div class="grp"><span>¿Hablamos de tu marca?</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg><span class="s">Escríbenos</span><svg viewBox="0 0 1000 316"><use href="#iso"/></svg></div></template>
 </div>
 
+
 <section id="proceso">
-  <div class="bgimg"></div>
-  <div class="lights paper-lights"><span></span><span></span><span></span></div>
-  <div class="inner">
-    <h2 class="h rv">Así de <i class="s">fácil.</i></h2>
-    <div class="steps">
-      <svg class="line" viewBox="0 0 1000 60" preserveAspectRatio="none"><path id="pline" d="M0 30 C 60 0, 100 0, 125 30 S 190 60, 250 30 S 310 0, 375 30 S 440 60, 500 30 S 560 0, 625 30 S 690 60, 750 30 S 810 0, 875 30 S 940 60, 1000 30"/></svg>
-      <div class="step rv"><span class="num">01</span><b>Hablamos</b><p>Nos cuentas tu negocio, qué quieres conseguir y cómo te ves.</p></div>
-      <div class="step rv" style="--dl:.1s"><span class="num">02</span><b>Te proponemos</b><p>Elegimos juntos tu onda y te mandamos una propuesta clara.</p></div>
-      <div class="step rv" style="--dl:.2s"><span class="num">03</span><b>Creamos</b><p>Diseñamos con tu material. Entregamos cada trabajo en dos semanas.</p></div>
-      <div class="step rv" style="--dl:.3s"><span class="num">04</span><b>Se nota</b><p>Publicas (o publicamos) y tu perfil empieza a tener otra cara.</p></div>
+  <div class="pz-scene" id="pz">
+    <div class="pz-sticky">
+      <div class="bgimg"></div>
+      <div class="pz-words" aria-hidden="true"><span>Diseña</span><span><i class="s">Multiplica</i></span><span>Anima</span></div>
+      <div class="pz-head"><p class="lab">Cómo trabajamos</p><h2 class="h">Del flyer al <i class="s">reel.</i></h2></div>
+      <div class="pz-obj" aria-hidden="true">
+        <div class="pz-c pz-ticket"><div class="tk-a"><small>Entrada</small><b>Tu <i class="s">evento</i></b><small>31 · 12 · 22:00</small></div><div class="tk-b"><svg viewBox="0 0 1000 316"><use href="#iso"/></svg></div></div>
+        <div class="pz-c pz-story"><img src="assets/vid/esp-story-fechas.jpg" alt="" loading="lazy"></div>
+        <div class="pz-c pz-flyer"><img src="assets/img/esp-findeano.webp" alt="" loading="lazy"></div>
+        <div class="pz-phone"><div class="pz-scr"><video muted loop playsinline preload="none" poster="assets/vid/esp-reel-findeano.jpg" src="assets/vid/esp-reel-findeano.mp4"></video></div></div>
+      </div>
+      <ol class="pz-steps">
+        <li><span>01</span><b>Hablamos y diseñamos</b><p>Nos cuentas tu negocio o tu evento y diseñamos la pieza con tu línea visual.</p></li>
+        <li><span>02</span><b>Lo multiplicamos</b><p>De esa pieza salen las entradas, las stories y los posts. Todo con la misma onda.</p></li>
+        <li><span>03</span><b>Le damos movimiento</b><p>El flyer se convierte en reel, listo para publicar. Cada trabajo, en dos semanas.</p></li>
+      </ol>
+      <div class="pz-bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="tunel">
+  <div class="tn-sticky">
+    <div class="tn-txt">
+      <h2 class="h">¿Diseñamos tu <i class="s">onda?</i></h2>
+      <p>Te hacemos una mini auditoría gratis de tu Instagram: 3 mejoras y una propuesta visual para tu marca.</p>
+      <div class="hero-cta"><a href="#contacto" class="btn glass mag" data-pack="Auditoría gratis" data-goatcounter-click="auditoria-tunel">Quiero mi auditoría gratis</a><a href="#contacto" class="btn mag">Hablemos <svg viewBox="0 0 24 24"><use href="#i-arr"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -234,9 +263,9 @@
       <p class="lab rv">Contacto</p>
       <h2 class="h rv" style="margin-top:22px;--dl:.1s">¿Hablamos de tu <i class="s">marca?</i></h2>
       <div class="direct">
-        <a class="rv" style="--dl:.2s" href="https://wa.me/34620627124?text=Hola%20Lima%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20marca" target="_blank" rel="noopener"><span><small>WhatsApp</small>Escríbenos ahora</span><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
-        <a class="rv" style="--dl:.28s" href="https://www.instagram.com/limastudio.es/" target="_blank" rel="noopener"><span><small>Instagram</small>@limastudio.es</span><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
-        <a class="rv" style="--dl:.36s" href="mailto:hola.limacreativestudio@gmail.com"><span><small>Email</small>hola.limacreativestudio@gmail.com</span><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></a>
+        <a class="rv" data-goatcounter-click="whatsapp" style="--dl:.2s" href="https://wa.me/34620627124?text=Hola%20Lima%2C%20me%20gustar%C3%ADa%20hablar%20de%20mi%20marca" target="_blank" rel="noopener"><span><small>WhatsApp</small>Escríbenos ahora</span><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+        <a class="rv" data-goatcounter-click="instagram" style="--dl:.28s" href="https://www.instagram.com/limastudio.es/" target="_blank" rel="noopener"><span><small>Instagram</small>@limastudio.es</span><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+        <a class="rv" data-goatcounter-click="email" style="--dl:.36s" href="mailto:hola.limacreativestudio@gmail.com"><span><small>Email</small>hola.limacreativestudio@gmail.com</span><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></a>
       </div>
     </div>
     <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="empresa-web" class="rv" style="--dl:.2s" id="form">
@@ -247,8 +276,11 @@
         <div class="f"><input name="nombre" id="f1" placeholder=" " required><label for="f1">Tu nombre</label></div>
         <div class="f"><input name="negocio" id="f2" placeholder=" "><label for="f2">Tu negocio o marca</label></div>
         <div class="f"><input name="contacto" id="f3" placeholder=" " required><label for="f3">Email o teléfono</label></div>
-        <p class="pills-t">¿Qué onda te interesa?</p>
+        <div class="f"><input name="instagram" id="f5" placeholder=" "><label for="f5">Tu Instagram (para la auditoría)</label></div>
+        <p class="pills-t">¿Qué te interesa?</p>
         <div class="pills">
+          <input type="radio" name="pack" id="p6" value="Auditoría gratis"><label for="p6">Auditoría gratis</label>
+          <input type="radio" name="pack" id="p7" value="Pack evento"><label for="p7">Pack evento 60 €</label>
           <input type="radio" name="pack" id="p1" value="Onda suave"><label for="p1">Suave</label>
           <input type="radio" name="pack" id="p2" value="Onda media"><label for="p2">Media</label>
           <input type="radio" name="pack" id="p3" value="Onda completa"><label for="p3">Completa</label>
@@ -269,6 +301,7 @@
   <div class="row"><span>© <span id="yr">2026</span> Lima Creative Studio · Diseño de redes sociales en Jaén, Andalucía y online en toda España</span><span><a href="https://www.instagram.com/limastudio.es/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:hola.limacreativestudio@gmail.com">hola.limacreativestudio@gmail.com</a></span></div>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-label="Pieza ampliada"><button aria-label="Cerrar">×</button><img alt=""><video muted loop playsinline controls></video></div>
-<script src="assets/main.js?v=7" defer></script>
+<script src="assets/main.js?v=8" defer></script>
+<script src="assets/fx.js?v=1" defer></script>
 </body>
 </html>
