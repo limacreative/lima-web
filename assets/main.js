@@ -19,16 +19,16 @@ $('#yr').textContent=new Date().getFullYear();
 
 // intro 0-100
 const intro=$('#intro'),num=$('.num',intro),fillI=$('.f',intro);
-const endIntro=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');document.body.classList.remove('intro');setTimeout(()=>intro.remove(),1100)};
-if(reduce)endIntro();else{document.body.classList.add('intro');const D=2400,t0=performance.now();
- const it=now=>{if(intro.classList.contains('out'))return;const p=Math.min((now-t0)/D,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;num.textContent=Math.round(e*100);fillI.style.clipPath=`inset(0 ${100-e*100}% 0 0)`;if(p<1)requestAnimationFrame(it);else setTimeout(endIntro,200)};
+const endIntro=()=>{if(intro.classList.contains('out'))return;G.intro=false;G.ip=1;intro.classList.add('out');document.body.classList.remove('intro');setTimeout(()=>intro.remove(),1100)};
+if(reduce)endIntro();else{document.body.classList.add('intro');G.intro=true;const D=2400,t0=performance.now();
+ const it=now=>{if(intro.classList.contains('out'))return;const p=Math.min((now-t0)/D,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;num.textContent=Math.round(e*100);G.ip=e;fillI.style.clipPath=`inset(0 ${100-e*100}% 0 0)`;if(p<1)requestAnimationFrame(it);else setTimeout(endIntro,200)};
  requestAnimationFrame(it);$('.skip',intro).addEventListener('click',endIntro)}
 
 // tono por sección + barra de pestañas
 const zones=$$('section[data-tone],footer[data-tone]'),links=$$('#tab a'),ind=$('#tab .ind'),theme=$('meta[name=theme-color]');let act=null;
 const move=()=>{if(!act)return;ind.style.width=act.offsetWidth+'px';ind.style.transform=`translateX(${act.offsetLeft}px)`};
 const onS=()=>{const m=innerHeight*.5;let z=zones[0];for(const s of zones)if(s.getBoundingClientRect().top<=m)z=s;
- const t=z.dataset.tone;if(document.body.dataset.tone!==t){document.body.dataset.tone=t;G.tone=t;if(theme)theme.content={night:'#090B07',paper:'#F6F5F0',lima:'#CFEF4F',warm:'#0E0A06',cafe:'#F3ECE1'}[t]}
+ const t=z.dataset.tone;if(document.body.dataset.tone!==t){document.body.dataset.tone=t;G.tone=t;if(theme)theme.content={night:'#090B07',paper:'#F6F5F0',lima:'#CFEF4F',green:'#173009',fin:'#04090A',warm:'#0E0A06',cafe:'#F3ECE1'}[t]}
  let a=links[0];for(const l of links){const s=$(l.hash);if(s&&s.getBoundingClientRect().top<=m)a=l}
  if(a!==act){act=a;links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));move()}
  for(const g of glassEls){const q=g.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight)g.style.setProperty('--a',(110+60*q.top/innerHeight).toFixed(0)+'deg')}};

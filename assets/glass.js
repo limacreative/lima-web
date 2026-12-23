@@ -10,6 +10,8 @@ const TONE={
  paper:{base:'#F6F5F0',mid:'#E2EAC6',hi:'#B9D93C',ink:'#0F0F0E',k:1},
  warm:{base:'#0E0A06',mid:'#4A2A12',hi:'#F0A848',ink:'#F6F5F0',k:0},
  cafe:{base:'#F3ECE1',mid:'#E4D5C0',hi:'#FFFDF8',ink:'#2B1D14',k:1},
+ green:{base:'#173009',mid:'#4C8222',hi:'#A6D046',ink:'#F6F5F0',k:0},
+ fin:{base:'#04090A',mid:'#0C3A36',hi:'#10B981',ink:'#F6F5F0',k:0},
  lima:{base:'#CFEF4F',mid:'#E8F99C',hi:'#FBFFE6',ink:'#0F0F0E',k:.7}};
 for(const t of Object.values(TONE))for(const c of['base','mid','hi','ink'])t[c]=hex(t[c]);
 const api={ok:false,tone:'night',repaint(){}};
@@ -34,6 +36,7 @@ vec3 bg(vec2 p){
  c=mix(c,mix(mix(vec3(.97,1.,.86),ch,smoothstep(0.,.45,gy)),cm,smoothstep(.45,1.1,gy)),smoothstep(1.,-1.,ds)*S.w);
  vec2 q=(p-T.xy)/T.zw;
  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=mix(c,ci,texture2D(tx,q).a);
+ c+=(fract(sin(dot(floor(p),vec2(12.9898,78.233)))*43758.5453)-.5)*.045;
  return c;}
 float sd(vec2 p,vec2 b,float R,float r){
  vec2 k=abs(p)-b+r;float d=min(max(k.x,k.y),0.)+length(max(k,0.))-r;
@@ -104,7 +107,7 @@ const paint=el=>{const q=el.getBoundingClientRect(),k=Math.min(devicePixelRatio|
   for(let i=0;i<n.length;i++){if(!n.data[i].trim())continue;r.setStart(n,i);r.setEnd(n,i+1);const c=r.getBoundingClientRect();px.fillText(n.data[i],c.left-q.left+PAD,c.top-q.top+PAD+as)}}
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pc);painted=el};
 api.repaint=()=>{painted=null};
-const slots=[document.getElementById('logoSlot'),...document.querySelectorAll('.lslot')].filter(Boolean);
+const slots=[document.getElementById('logoSlot')].filter(Boolean);let b0=performance.now();
 
 // ── piezas
 const secs=[...document.querySelectorAll('section,footer')].map(s=>({s,g:[0,1,2].map(i=>s.querySelector(`.g[data-g="${i}"]`))})).filter(o=>o.g.some(Boolean));
@@ -130,7 +133,7 @@ const frame=now=>{
  const sy=dy(),mid=secs.map(o=>{const q=o.s.getBoundingClientRect();return Math.max(0,q.top+sy+q.height/2-H/2)});
  let j=0;while(j<secs.length-1&&mid[j+1]<=sy)j++;
  const n=Math.min(j+1,secs.length-1),gap=mid[n]-mid[j],win=Math.min(gap||1,H*.85),f=n===j?0:ss(cl((sy-(mid[j]+mid[n])/2+win/2)/win)),far=gap>H*1.5?1-Math.sin(Math.PI*f)*.97:1;
- const born=reduce?1:cl((now-t0)/1700),G=[],P=[],C=[];
+ if(api.intro)b0=now;const born=reduce?1:cl((now-b0)/1700),G=[],P=[],C=[];
  for(let i=0;i<3;i++){const a=box(secs[j],i),b=box(secs[n],i),v=a.map((x,k)=>x+(b[k]-x)*f);v[2]*=far;v[3]*=far;v[4]*=far;v[5]*=far;
   let c=cur[i];if(!c)c=cur[i]=v.slice();const z=reduce?1:1-Math.exp(-dt*11);for(let k=0;k<7;k++)c[k]+=(v[k]-c[k])*z;
   const o=1-Math.pow(1-cl(born*1.5-i*.18),4),bob=reduce?0:Math.sin(clock*.8+i*1.9)*5*(c[2]>30?1:.3);
@@ -142,17 +145,16 @@ const frame=now=>{
  G.push(dr.x,dr.y,dr.r,dr.r);P.push(dr.r,dr.r,0,60);C.push(...TINT[3]);
  const tn=TONE[api.tone],e=reduce?1:1-Math.exp(-dt*7);for(const c of['base','mid','hi','ink'])for(let k=0;k<3;k++)cs[c][k]+=(tn[c][k]-cs[c][k])*e;cs.k+=(tn.k-cs.k)*e;
  let el=null,bd=1e9;for(const p of paints){const q=p.getBoundingClientRect();if(q.bottom<-40||q.top>H+40)continue;const dd=Math.abs(q.top+q.height/2-H/2);if(dd<bd){bd=dd;el=p}}
- if(el){if(painted!==el&&api.fonts)paint(el);const q=el.getBoundingClientRect();if(painted===el)Tr=[q.left-PAD,q.top-PAD,q.width+PAD*2,q.height+PAD*2]}else Tr=[-9999,0,1,1];
+ if(el&&!api.intro){if(painted!==el&&api.fonts)paint(el);const q=el.getBoundingClientRect();if(painted===el)Tr=[q.left-PAD,q.top-PAD,q.width+PAD*2,q.height+PAD*2]}else Tr=[-9999,0,1,1];
  let sn=null;for(const u of suns){const q=u.getBoundingClientRect();if(q.bottom>-H*.3&&q.top<H*1.1)sn=q}
  if(sn){sun[0]=sn.left+sn.width/2+(dr.x/W-.5)*-36;sun[1]=sn.top+sn.height/2+(dr.y/H-.5)*-24+(1-ss(born))*H*.35;sun[2]=sn.width/2}sun[3]+=((sn&&api.tone==='night'?born:0)-sun[3])*e;
  // logo de cristal: ocupa el hueco #logoSlot de la portada, sube y se encoge al bajar
- // logo de cristal: en la portada es la onda de Lima; al bajar se convierte en el logo de cada cliente
+ // logo de cristal: en la carga está en el centro y luego vuela a su sitio en la portada
  let LG=[0,0,0,0],LR=0;
- if(api.logoReady&&slots.length){let best=null,bd=1e9,bi=0;slots.forEach((s,i)=>{const q=s.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-H/2);if(d<bd){bd=d;best=q;bi=i}});
-  const q=best,cy=q.top+q.height/2;
-  if(q.bottom>-q.height&&q.top<H+q.height){const k=ss(born),bt=reduce?0:Math.sin(clock*2.2)*.012,hero=bi===0;
-   const m=hero?0:(bi-1)+ss(cl((H*1.05-cy)/(H*.55)));
-   LG=[q.left+q.width/2+(dr.x/W-.5)*-22,cy+(hero?(1-k)*40:0),q.width*(hero?.72+.28*k:1)*(1+bt),m];LR=reduce?0:Math.sin(clock*.6)*.035+(dr.x/W-.5)*.06}}
+ if(api.logoReady&&slots.length){const q=slots[0].getBoundingClientRect(),k=ss(born),bt=reduce?0:Math.sin(clock*2.2)*.012;
+  const iw=Math.min(W*.8,760)*(.75+.25*ss(cl(api.ip||0))),hx=q.left+q.width/2,hy=q.top+q.height/2;
+  if(q.bottom>-q.height){LG=[W/2+(hx-W/2)*k+(dr.x/W-.5)*-22*k,H/2+(hy-H/2)*k,(iw+(q.width-iw)*k)*(1+bt),0];LR=reduce?0:Math.sin(clock*.6)*.035+(dr.x/W-.5)*.06*k}}
+ if(api.intro)for(let i=2;i<G.length;i+=4)G[i]=0;
  gl.uniform4fv(U.LG,LG);gl.uniform1f(U.LR,LR);
  gl.uniform4fv(U.S,sun);
  gl.uniform2f(U.res,W,H);gl.uniform1f(U.dpr,dpr);gl.uniform1f(U.t,clock+20);gl.uniform1f(U.flow,sy/H*.33);gl.uniform1f(U.paper,cs.k);gl.uniform1f(U.side,1);
