@@ -8,6 +8,8 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const TONE={
  night:{base:'#090B07',mid:'#2E3A1F',hi:'#CFEF4F',ink:'#F6F5F0',k:0},
  paper:{base:'#F6F5F0',mid:'#E2EAC6',hi:'#B9D93C',ink:'#0F0F0E',k:1},
+ warm:{base:'#0E0A06',mid:'#4A2A12',hi:'#F0A848',ink:'#F6F5F0',k:0},
+ cafe:{base:'#F3ECE1',mid:'#E4D5C0',hi:'#FFFDF8',ink:'#2B1D14',k:1},
  lima:{base:'#CFEF4F',mid:'#E8F99C',hi:'#FBFFE6',ink:'#0F0F0E',k:.7}};
 for(const t of Object.values(TONE))for(const c of['base','mid','hi','ink'])t[c]=hex(t[c]);
 const api={ok:false,tone:'night',repaint(){}};
@@ -134,7 +136,7 @@ const frame=now=>{
  // gota que sigue al ratón y se funde con las piezas
  if(!mouse.on){mouse.x=W*(.6+.24*Math.sin(clock*.37));mouse.y=H*(.44+.2*Math.sin(clock*.53+1))}
  const z=1-Math.exp(-dt*7);dr.x+=(mouse.x-dr.x)*z;dr.y+=(mouse.y-dr.y)*z;const top=cl(1-sy/(H*.8));dr.r+=((mouse.on||top>0?(W<700?28:46)*(.55+.45*top):0)*born-dr.r)*.08;
- if(!mouse.on&&top<=0)dr.r*=.8;if(reduce)dr.r=0;
+ if(!mouse.on&&(top<=0||W<700))dr.r*=.8;if(reduce)dr.r=0;
  G.push(dr.x,dr.y,dr.r,dr.r);P.push(dr.r,dr.r,0,60);C.push(...TINT[3]);
  const tn=TONE[api.tone],e=reduce?1:1-Math.exp(-dt*7);for(const c of['base','mid','hi','ink'])for(let k=0;k<3;k++)cs[c][k]+=(tn[c][k]-cs[c][k])*e;cs.k+=(tn.k-cs.k)*e;
  let el=null,bd=1e9;for(const p of paints){const q=p.getBoundingClientRect();if(q.bottom<-40||q.top>H+40)continue;const dd=Math.abs(q.top+q.height/2-H/2);if(dd<bd){bd=dd;el=p}}

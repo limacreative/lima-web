@@ -28,7 +28,7 @@ if(reduce)endIntro();else{document.body.classList.add('intro');const D=2400,t0=p
 const zones=$$('section[data-tone],footer[data-tone]'),links=$$('#tab a'),ind=$('#tab .ind'),theme=$('meta[name=theme-color]');let act=null;
 const move=()=>{if(!act)return;ind.style.width=act.offsetWidth+'px';ind.style.transform=`translateX(${act.offsetLeft}px)`};
 const onS=()=>{const m=innerHeight*.5;let z=zones[0];for(const s of zones)if(s.getBoundingClientRect().top<=m)z=s;
- const t=z.dataset.tone;if(document.body.dataset.tone!==t){document.body.dataset.tone=t;G.tone=t;if(theme)theme.content={night:'#090B07',paper:'#F6F5F0',lima:'#CFEF4F'}[t]}
+ const t=z.dataset.tone;if(document.body.dataset.tone!==t){document.body.dataset.tone=t;G.tone=t;if(theme)theme.content={night:'#090B07',paper:'#F6F5F0',lima:'#CFEF4F',warm:'#0E0A06',cafe:'#F3ECE1'}[t]}
  let a=links[0];for(const l of links){const s=$(l.hash);if(s&&s.getBoundingClientRect().top<=m)a=l}
  if(a!==act){act=a;links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));move()}
  for(const g of glassEls){const q=g.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight)g.style.setProperty('--a',(110+60*q.top/innerHeight).toFixed(0)+'deg')}};
@@ -48,32 +48,6 @@ if(navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium')&&fine){
   f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="70" xChannelSelector="R" yChannelSelector="G"/>`;
   el.style.backdropFilter=`blur(5px) url(#ln${i}) saturate(1.6)`};
  const all=$$('.lens'),lo=new ResizeObserver(es=>es.forEach(e=>{clearTimeout(e.target.lt);e.target.lt=setTimeout(()=>lens(e.target,all.indexOf(e.target)),120)}));all.forEach(e=>lo.observe(e))}
-
-// ─── Tu marca en un flyer ───
-const TYPES={
- noche:{ev:'Noche',foot:'DJ · 23:00 · Entrada libre',more:['Cóctel','Fiesta','Sorteo']},
- tardeo:{ev:'Tardeo',foot:'Música · 18:00 · Vermut',more:['Vermut','Domingo','Sorteo']},
- brunch:{ev:'Brunch',foot:'10:00 a 13:30 · Reserva',more:['Café','Carta','Meriendas']},
- directo:{ev:'En directo',foot:'Concierto · 22:00 · 8 €',more:['Acústico','Jam','Entradas']}};
-const fName=$('#fName'),fDate=$('#fDate'),fly=$('#flyer'),fGrid=$('#fGrid');let fType='noche',popT;
-const ISO='<svg class="fw" viewBox="0 0 1000 316"><use href="#iso"/></svg>';
-const REAL=['esp-nochebuena.webp','pv-carta.webp','esp-sorteo.webp'];
-const renderFlyer=()=>{const n=fName.value.trim()||'Tu Bar',T=TYPES[fType],d=fDate.value.trim()||'SÁB 31.12';
- fly.className='flyer t-'+fType;$('.f-ev',fly).textContent=T.ev;$('.f-name',fly).textContent=n;$('.f-date',fly).textContent=d.toUpperCase();$('.f-foot',fly).textContent=T.foot;
- const ws=n.split(/\s+/).filter(Boolean);$('#fAv').textContent=((ws[0]||'T')[0]+(ws[1]||ws[0]||'B').slice(ws[1]?0:1,ws[1]?1:2)).toUpperCase();
- $('#fHandle').textContent='@'+(n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9._]/g,'')||'tubar');
- const keys=Object.keys(TYPES),cells=[];
- cells.push(`<div class="mini t-${fType}">${ISO}<i>${esc(T.ev)}</i><b>${esc(n)}</b></div>`);
- T.more.forEach((m,k)=>cells.push(`<div class="mini t-${keys[(keys.indexOf(fType)+k+1)%4]}">${ISO}<i>${esc(m)}</i><b>${esc(n)}</b></div>`));
- REAL.forEach((r,k)=>cells.splice(2+k*2,0,`<div class="mini real"><img src="assets/img/${r}" alt="" loading="lazy"></div>`));
- cells.push(`<div class="mini t-${fType}">${ISO}<i>${esc(d)}</i><b>${esc(T.ev)}</b></div>`,`<div class="mini t-brunch">${ISO}<i>Hola</i><b>${esc(n)}</b></div>`);
- fGrid.innerHTML=cells.slice(0,9).join('');
- fly.classList.add('pop');clearTimeout(popT);popT=setTimeout(()=>fly.classList.remove('pop'),500)};
-fName.addEventListener('input',renderFlyer);fDate.addEventListener('input',renderFlyer);
-$$('#fType button').forEach(b=>b.addEventListener('click',()=>{fType=b.dataset.t;$$('#fType button').forEach(x=>x.classList.toggle('on',x===b));renderFlyer()}));
-renderFlyer();
-$('#fGo').addEventListener('click',()=>{const n=fName.value.trim();if(n)$('#f2').value=n;const r=$$('.pills input').find(i=>i.value==='Pack evento');if(r)r.checked=true;
- const msg=$('#f4');if(!msg.value)msg.value=`Quiero un flyer de ${TYPES[fType].ev.toLowerCase()} para ${n||'mi negocio'} (${fDate.value.trim()}).`});
 
 // packs: preseleccionar en el formulario
 $$('[data-pack]').forEach(b=>b.addEventListener('click',()=>{const r=$$('.pills input').find(i=>i.value===b.dataset.pack);if(r)r.checked=true}));
@@ -126,27 +100,19 @@ ringw.addEventListener('pointercancel',rend);
 ringw.addEventListener('mouseenter',()=>hover=true);ringw.addEventListener('mouseleave',()=>hover=false);
 new IntersectionObserver(([e])=>{ringVis=e.isIntersecting;$$('video',ring).forEach(v=>{if(ringVis){v.preload='auto';v.play().catch(()=>{})}else v.pause()})}).observe(ringw);
 
-// del flyer al reel
-const pz=$('#pz'),pzW=$$('.pz-words span'),pzS=$$('.pz-steps li'),pzBar=$('.pz-bar i'),pf=$('.pz-flyer'),pt=$('.pz-ticket'),ps=$('.pz-story'),ph=$('.pz-phone'),pv=$('.pz-phone video');
 let H=innerHeight,W=innerWidth;addEventListener('resize',()=>{H=innerHeight;W=innerWidth});
 
+// piezas de cada cliente: flotan y siguen al ratón
+const clients=$$('.client').map(s=>({s,ps:$$('.cl-pieces img',s)}));let mx=.5,my=.5;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
 let last=0;
 function frame(t){requestAnimationFrame(frame);if(lite&&t-last<30)return;last=t;
+ for(const c of clients){const r=c.s.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const p=(r.top+r.height/2-H/2)/H;
+  c.ps.forEach((im,k)=>{const d=(k+1)*.5;im.style.translate=`${((fine?mx:.5)-.5)*-30*d}px ${p*-80*d+((fine?my:.5)-.5)*-20*d}px`})}
  if(ringVis){if(!drag){av*=.93;ang+=av+(reduce?0:(hover?-.04:-.16))}
   ring.style.transform=`translateZ(${-Rz}px) rotateY(${ang}deg)`;
   gis.forEach((g,i)=>{const a=((i*360/N+ang)%360+540)%360-180,c=Math.cos(a*Math.PI/180),back=(1-c)/2;g.dataset.z=c.toFixed(3);
    if(lite)g.style.opacity=(1-back*.7).toFixed(2);else{g.style.filter=back>.08?`blur(${(back*6).toFixed(1)}px) brightness(${(1-back*.45).toFixed(2)})`:'none';g.style.opacity=(1-back*.4).toFixed(2)}g.classList.toggle('front',c>.97)})}
- if(pz){const r=pz.getBoundingClientRect();
-  if(r.top<H&&r.bottom>0){const p=cl(-r.top/(r.height-H)),k=p<.34?0:p<.67?1:2;
-   pzS.forEach((s,j)=>s.classList.toggle('on',j===k));pzBar.style.width=p*100+'%';
-   pzW.forEach((w,j)=>{const lp=cl((p-j/3)*3),on=ss(0,.12,lp)*(1-ss(.88,1,lp));w.style.opacity=(on*.16).toFixed(3);w.style.transform=`translate3d(${lerp(W*.6,-w.offsetWidth+W*.4,lp)}px,0,0)`});
-   const a=ss(0,.28,p),b=ss(.34,.6,p),c=ss(.67,.9,p),vw=Math.min(W,900);
-   pf.style.transform=`translate3d(${-b*vw*.26*(1-c)}px,${(1-a)*-H*.9}px,0) rotate(${lerp(-28,-4,a)-b*6*(1-c)}deg) scale(${1-c*.35})`;pf.style.opacity=(1-c).toFixed(3);
-   pt.style.transform=`translate3d(${b*vw*.02*(1-c)}px,${b*H*.2*(1-c)}px,0) rotate(${b*5}deg) scale(${lerp(.6,1,b)*(1-c*.4)})`;pt.style.opacity=(b*(1-c)).toFixed(3);
-   ps.style.transform=`translate3d(${b*vw*.26*(1-c)}px,${-b*H*.04}px,0) rotate(${b*8*(1-c)}deg) scale(${lerp(.6,1,b)*(1-c*.35)})`;ps.style.opacity=(b*(1-c)).toFixed(3);
-   ph.style.transform=`translate(-50%,-50%) scale(${lerp(.4,1,c)})`;ph.style.opacity=c.toFixed(3);
-   if(pv){if(c>.5&&pv.paused){pv.preload='auto';pv.play().catch(()=>{})}else if(c<.3&&!pv.paused)pv.pause()}
-  }else if(pv&&!pv.paused)pv.pause()}
 }
 requestAnimationFrame(frame);
 }
