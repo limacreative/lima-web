@@ -158,6 +158,7 @@ section>.inner>.h{margin-bottom:clamp(36px,5vw,70px)}
 .cl-grid{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
 .cl-grid.rev .cl-txt{order:2}
 .cl-txt{display:flex;flex-direction:column;gap:18px}
+.lslot{width:100%;max-width:640px;aspect-ratio:2000/700;margin-bottom:-10px}
 .cl-txt .h{font-size:clamp(46px,6.4vw,104px)}
 .cl-pieces{position:relative;height:clamp(220px,26vw,360px);margin:10px 0 6px}
 .cl-pieces img{position:absolute;height:100%;width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;padding:5px;background:linear-gradient(150deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 40%,rgba(255,255,255,.22));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 30px 60px -24px rgba(0,0,0,.6);will-change:translate;transition:transform .6s var(--spring)}

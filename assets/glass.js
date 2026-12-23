@@ -42,7 +42,8 @@ float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)
 // logo: campo de distancias precalculado (2320x952 px a 2000 px de ancho de logo, ±96 px)
 float logo(vec2 p){if(LG.z<2.)return 1e4;vec2 l=p-LG.xy;float c=cos(LR),s=sin(LR);l=vec2(c*l.x+s*l.y,-s*l.x+c*l.y);
  float k=LG.z/2000.;vec2 u=l/(vec2(2320.,952.)*k)+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 1e4;
- float v=texture2D(lt,u).r;if(v<.01)return 1e4;return (128.-v*255.)/127.*96.*k;}
+ u.y=clamp(u.y,.004,.996);float a=floor(min(LG.w,1.999)),f=LG.w-a;
+ float v=mix(texture2D(lt,vec2(u.x,(u.y+a)/3.)).r,texture2D(lt,vec2(u.x,(u.y+a+1.)/3.)).r,f);if(v<.01)return 1e4;return (128.-v*255.)/127.*96.*k;}
 float map(vec2 p){float d=logo(p);for(int i=0;i<4;i++)if(G[i].z>1.)d=smin(d,sd(p-G[i].xy,G[i].zw,P[i].x,P[i].y),P[i].w);return d;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
@@ -89,7 +90,7 @@ let U;const init=()=>{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTE
  gl.uniform1i(U.tx,0);gl.uniform1i(U.lt,1);gl.activeTexture(gl.TEXTURE1);const lt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,lt);
  for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array([0]));
- const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lt);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.activeTexture(gl.TEXTURE0);api.logoReady=true};im.src='assets/img/iso-sdf.png';
+ const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,lt);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.activeTexture(gl.TEXTURE0);api.logoReady=true};im.src='assets/img/logos-sdf.png';
  gl.activeTexture(gl.TEXTURE0)};
 try{init()}catch(e){console.warn(e);root.classList.add('nogl');return api}
 
@@ -103,6 +104,7 @@ const paint=el=>{const q=el.getBoundingClientRect(),k=Math.min(devicePixelRatio|
   for(let i=0;i<n.length;i++){if(!n.data[i].trim())continue;r.setStart(n,i);r.setEnd(n,i+1);const c=r.getBoundingClientRect();px.fillText(n.data[i],c.left-q.left+PAD,c.top-q.top+PAD+as)}}
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pc);painted=el};
 api.repaint=()=>{painted=null};
+const slots=[document.getElementById('logoSlot'),...document.querySelectorAll('.lslot')].filter(Boolean);
 
 // ── piezas
 const secs=[...document.querySelectorAll('section,footer')].map(s=>({s,g:[0,1,2].map(i=>s.querySelector(`.g[data-g="${i}"]`))})).filter(o=>o.g.some(Boolean));
@@ -144,9 +146,13 @@ const frame=now=>{
  let sn=null;for(const u of suns){const q=u.getBoundingClientRect();if(q.bottom>-H*.3&&q.top<H*1.1)sn=q}
  if(sn){sun[0]=sn.left+sn.width/2+(dr.x/W-.5)*-36;sun[1]=sn.top+sn.height/2+(dr.y/H-.5)*-24+(1-ss(born))*H*.35;sun[2]=sn.width/2}sun[3]+=((sn&&api.tone==='night'?born:0)-sun[3])*e;
  // logo de cristal: ocupa el hueco #logoSlot de la portada, sube y se encoge al bajar
- const ls=document.getElementById('logoSlot');let LG=[0,0,0,0],LR=0;
- if(ls&&api.logoReady){const q=ls.getBoundingClientRect();if(q.bottom>-q.height){const k=ss(born),bt=reduce?0:Math.sin(clock*2.2)*.012;
-  LG=[q.left+q.width/2+(dr.x/W-.5)*-22,q.top+q.height/2+(1-k)*40,q.width*(.72+.28*k)*(1+bt),0];LR=reduce?0:Math.sin(clock*.6)*.035+(dr.x/W-.5)*.06}}
+ // logo de cristal: en la portada es la onda de Lima; al bajar se convierte en el logo de cada cliente
+ let LG=[0,0,0,0],LR=0;
+ if(api.logoReady&&slots.length){let best=null,bd=1e9,bi=0;slots.forEach((s,i)=>{const q=s.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-H/2);if(d<bd){bd=d;best=q;bi=i}});
+  const q=best,cy=q.top+q.height/2;
+  if(q.bottom>-q.height&&q.top<H+q.height){const k=ss(born),bt=reduce?0:Math.sin(clock*2.2)*.012,hero=bi===0;
+   const m=hero?0:(bi-1)+ss(cl((H*1.05-cy)/(H*.55)));
+   LG=[q.left+q.width/2+(dr.x/W-.5)*-22,cy+(hero?(1-k)*40:0),q.width*(hero?.72+.28*k:1)*(1+bt),m];LR=reduce?0:Math.sin(clock*.6)*.035+(dr.x/W-.5)*.06}}
  gl.uniform4fv(U.LG,LG);gl.uniform1f(U.LR,LR);
  gl.uniform4fv(U.S,sun);
  gl.uniform2f(U.res,W,H);gl.uniform1f(U.dpr,dpr);gl.uniform1f(U.t,clock+20);gl.uniform1f(U.flow,sy/H*.33);gl.uniform1f(U.paper,cs.k);gl.uniform1f(U.side,1);
